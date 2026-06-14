@@ -1,0 +1,435 @@
+:root {
+  color: #e5ecf6;
+  background: #08111f;
+  font-family:
+    Inter, "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.95), rgba(8, 17, 31, 1)),
+    radial-gradient(circle at 20% 0%, rgba(20, 184, 166, 0.18), transparent 36%);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.appShell {
+  width: min(1180px, 100%);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 18px;
+}
+
+.topBar,
+.chartHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: #94a3b8;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(1.7rem, 6vw, 3rem);
+  letter-spacing: 0;
+}
+
+h2 {
+  font-size: 2.1rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+.crashBadge {
+  display: grid;
+  min-width: 116px;
+  padding: 10px 12px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.76);
+  text-align: right;
+}
+
+.crashBadge span {
+  color: #94a3b8;
+  font-size: 0.72rem;
+}
+
+.crashBadge strong {
+  font-size: 1.05rem;
+}
+
+.crashBadge.calm strong {
+  color: #16c784;
+}
+
+.crashBadge.warning strong {
+  color: #f7c948;
+}
+
+.crashBadge.danger strong {
+  color: #fb7185;
+}
+
+.symbolRail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.assetButton,
+.periodButton,
+.syncButton {
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 8px;
+  color: #d7deea;
+  background: rgba(15, 23, 42, 0.78);
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.assetButton {
+  min-height: 66px;
+  padding: 10px;
+  text-align: left;
+}
+
+.assetButton strong,
+.assetButton span {
+  display: block;
+}
+
+.assetButton strong {
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+.assetButton span {
+  margin-top: 4px;
+  color: #9fb0c4;
+  font-size: 0.76rem;
+  line-height: 1.25;
+}
+
+.assetButton.active,
+.periodButton.active {
+  border-color: rgba(45, 212, 191, 0.92);
+  background: rgba(20, 184, 166, 0.18);
+}
+
+.assetButton:active,
+.periodButton:active,
+.syncButton:active {
+  transform: translateY(1px);
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 14px;
+}
+
+.chartBlock,
+.sidePanel {
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.72);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.25);
+}
+
+.chartBlock {
+  min-width: 0;
+  padding: 14px;
+}
+
+.chartHeader span {
+  color: #9fb0c4;
+  font-size: 0.88rem;
+}
+
+.periodControl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(62px, 1fr));
+  gap: 6px;
+  width: min(420px, 100%);
+}
+
+.periodButton {
+  min-height: 36px;
+  padding: 7px 8px;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.chartWrap {
+  position: relative;
+  height: clamp(420px, 58vh, 620px);
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #0f172a;
+}
+
+.chartSurface {
+  width: 100%;
+  height: 100%;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  color: #e5ecf6;
+  background: rgba(8, 17, 31, 0.72);
+  text-align: center;
+}
+
+.overlay.error {
+  color: #fecdd3;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+  color: #9fb0c4;
+  font-size: 0.78rem;
+}
+
+.legendItem::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 3px;
+  margin-right: 6px;
+  vertical-align: middle;
+  border-radius: 99px;
+  background: #16c784;
+}
+
+.sidePanel {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 12px;
+}
+
+.panelSection {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 8px;
+  background: rgba(8, 17, 31, 0.58);
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.metric {
+  display: grid;
+  min-height: 70px;
+  align-content: center;
+  gap: 5px;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.78);
+}
+
+.metric span {
+  color: #94a3b8;
+  font-size: 0.72rem;
+}
+
+.metric strong {
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+}
+
+.metric-good strong {
+  color: #16c784;
+}
+
+.metric-bad strong {
+  color: #fb7185;
+}
+
+.inputRow {
+  display: grid;
+  gap: 6px;
+  color: #b8c5d6;
+  font-size: 0.82rem;
+}
+
+.inputRow input {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 10px;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  border-radius: 8px;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.9);
+}
+
+.projection {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(20, 184, 166, 0.13);
+}
+
+.projection span {
+  color: #9fb0c4;
+  font-size: 0.75rem;
+}
+
+.projection strong {
+  color: #ffffff;
+  font-size: 1.35rem;
+}
+
+.lifeCeo p {
+  color: #b8c5d6;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.syncButton {
+  min-height: 44px;
+  color: #07111f;
+  background: #2dd4bf;
+  border-color: #2dd4bf;
+  font-weight: 800;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  color: #7f90a6;
+  font-size: 0.76rem;
+}
+
+footer a {
+  color: #9ee7dd;
+}
+
+@media (max-width: 860px) {
+  .appShell {
+    padding: 12px;
+  }
+
+  .topBar {
+    align-items: stretch;
+  }
+
+  .symbolRail {
+    display: flex;
+    gap: 8px;
+    margin-right: -12px;
+    overflow-x: auto;
+    padding-right: 12px;
+    scroll-snap-type: x mandatory;
+  }
+
+  .assetButton {
+    flex: 0 0 142px;
+    scroll-snap-align: start;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .chartHeader {
+    display: grid;
+  }
+
+  .periodControl {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .chartWrap {
+    height: 58vh;
+    min-height: 410px;
+  }
+
+  .sidePanel {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .topBar {
+    display: grid;
+  }
+
+  .crashBadge {
+    text-align: left;
+  }
+
+  .chartBlock {
+    padding: 10px;
+  }
+
+  .periodControl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .chartWrap {
+    height: 55vh;
+    min-height: 360px;
+  }
+
+  .metricsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  footer {
+    display: grid;
+  }
+}

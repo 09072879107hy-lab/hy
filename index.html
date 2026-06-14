@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="SPY, VOO, QQQ, GLD, IAU, ACWの日足ローソク足を確認するためのチャートアプリ"
+    />
+    <title>ETF Daily Candle Console</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="importmap">
+      {
+        "imports": {
+          "react": "./react@19.1.1/es2022/react.mjs",
+          "react-dom/client": "./vendor/react-dom-client.mjs",
+          "lightweight-charts": "./vendor/lightweight-charts.mjs"
+        }
+      }
+    </script>
+    <script src="./env.js"></script>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
